@@ -141,13 +141,13 @@
     padding: 40px 32px 40px 36px;
     overflow-y: auto;
     background: rgba(255,255,255,.55);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     transform: translateX(100%);
     visibility: hidden;
     transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s;
   }
   .nav-links.is-open{
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transform: translateX(0);
     visibility: visible;
     transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s;
@@ -334,10 +334,10 @@
 .floating-object--phone{ top:385px; left:38%; width:clamp(85px,8vw,120px); animation-delay:-2.8s; animation-duration:8.5s; }
 .floating-object--bun{ top:360px; right:21%; width:clamp(120px,13vw,190px); animation-delay:-5.2s; animation-duration:7.8s; }
 @keyframes objectDrift{
-  0%,100%{ margin-left:0; margin-top:0; }
-  25%{ margin-left:12px; margin-top:-8px; }
-  50%{ margin-left:-7px; margin-top:10px; }
-  75%{ margin-left:8px; margin-top:5px; }
+  0%,100%{ translate: 0 0; }
+  25%{ translate: 12px -8px; }
+  50%{ translate: -7px 10px; }
+  75%{ translate: 8px 5px; }
 }
 @keyframes imageFloat{
   0%,100%{ transform:translate3d(0,0,0) rotate(-1deg); }
@@ -817,6 +817,19 @@ html.lb-open{ overflow: hidden !important; }
   }
 
 /* =====================================================
+   ОПТИМІЗАЦІЯ: туман розміром з екран і пауза анімацій поза екраном
+   ===================================================== */
+#fog-bg{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero.is-offscreen .floating-object,
+.hero.is-offscreen .floating-object img,
+.hero.is-offscreen .hero-marquee__track{ animation-play-state: paused; }
+
+/* =====================================================
    НОВЕ: фіксована навігація — горизонтальна пігулка
    ===================================================== */
 .fixed-nav{
@@ -926,6 +939,7 @@ html.fn-closed footer{ padding-bottom: 28px; }
 </style>
 </head>
 <body>
+<div id="fog-bg" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Перейти до змісту</a>
 
@@ -964,22 +978,22 @@ html.fn-closed footer{ padding-bottom: 28px; }
 
     <div class="tools">
       <a href="project-poligrafiya.html" class="floating-object floating-object--pomegranate tooltip-wrap" data-tooltip="поліграфія" aria-label="Перейти до проєкту поліграфії">
-        <img src="гранат.png" alt="Гранат">
+        <img decoding="async" src="гранат.png" alt="Гранат">
       </a>
       <a href="project3D_MODELS.html" class="floating-object floating-object--dice tooltip-wrap" data-tooltip="3D-моделі" aria-label="Перейти до 3D-моделей">
-        <img src="кубики.png" alt="Кубики">
+        <img decoding="async" src="кубики.png" alt="Кубики">
       </a>
       <a href="aidentyka.html" class="floating-object floating-object--chest tooltip-wrap" data-tooltip="айдентика" aria-label="Перейти до айдентики">
-        <img src="скриня.png" alt="Скриня">
+        <img decoding="async" src="скриня.png" alt="Скриня">
       </a>
       <a href="#link4" class="floating-object floating-object--horse tooltip-wrap" data-tooltip="упаковка і мерч" aria-label="Перейти до дизайну упаковки й мерчу">
-        <img src="кінь.png" alt="Кінь">
+        <img decoding="async" src="кінь.png" alt="Кінь">
       </a>
       <a href="#link5" class="floating-object floating-object--phone tooltip-wrap" data-tooltip="Оформлення соцмереж" aria-label="Перейти до оформлення соцмереж">
-        <img src="телефон.png" alt="Телефон">
+        <img decoding="async" src="телефон.png" alt="Телефон">
       </a>
       <a href="#link6" class="floating-object floating-object--bun tooltip-wrap" data-tooltip="ілюстрації" aria-label="Перейти до ілюстрацій">
-        <img src="булка.png" alt="Булка">
+        <img decoding="async" src="булка.png" alt="Булка">
       </a>
     </div>
   </section>
@@ -998,10 +1012,10 @@ html.fn-closed footer{ padding-bottom: 28px; }
   <section id="work" aria-label="Вибрані роботи">
     <div class="collage">
       <!-- Заміни src на свої картинки. Поки файлу немає — видно шахову заглушку. -->
-     <a class="collage__item c1" href="#"><img src="images/molytva_01.gif" alt="Молитва" onerror="this.style.display='none'"></a>
-      <a class="collage__item c2" href="#"><img src="images/sunset_01.gif" alt="західсонця" onerror="this.style.display='none'"></a>
-      <a class="collage__item c3" href="#"><img src="images/dzvin_01.gif" alt="дзвін" onerror="this.style.display='none'"></a>
-      <a class="collage__item c4" href="#"><img src="images/landscape_01.gif" alt="гори" onerror="this.style.display='none'"></a>
+     <a class="collage__item c1" href="#"><img loading="lazy" decoding="async" src="images/molytva_01.gif" alt="Молитва" onerror="this.style.display='none'"></a>
+      <a class="collage__item c2" href="#"><img loading="lazy" decoding="async" src="images/sunset_01.gif" alt="західсонця" onerror="this.style.display='none'"></a>
+      <a class="collage__item c3" href="#"><img loading="lazy" decoding="async" src="images/dzvin_01.gif" alt="дзвін" onerror="this.style.display='none'"></a>
+      <a class="collage__item c4" href="#"><img loading="lazy" decoding="async" src="images/landscape_01.gif" alt="гори" onerror="this.style.display='none'"></a>
     </div>
   </section>
 
@@ -1043,7 +1057,7 @@ html.fn-closed footer{ padding-bottom: 28px; }
     <div class="about-grid">
 
       <div class="about-photo">
-        <img src="images/about.jpg" alt="Фото дизайнерки" onerror="this.style.display='none'">
+        <img loading="lazy" decoding="async" src="images/about.jpg" alt="Фото дизайнерки" onerror="this.style.display='none'">
       </div>
 
       <div class="about-text">
@@ -1169,13 +1183,18 @@ html.fn-closed footer{ padding-bottom: 28px; }
 <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
+  // без анімованого туману для тих, хто просить менше руху
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
   VANTA.FOG({
-    el: "body",
-    mouseControls: true,
-    touchControls: true,
+    el: "#fog-bg",                 // було "body": тепер лише розмір екрана
+    mouseControls: !isMobile,
+    touchControls: false,
     gyroControls: false,
     minHeight: 200.00,
     minWidth: 200.00,
+    scale: 1.0,
+    scaleMobile: 2.0,              // на телефоні менша роздільність = плавніше
     highlightColor: 0xffffff,
     midtoneColor: 0xc3beba,
     lowlightColor: 0x91415e,
@@ -1188,11 +1207,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // проєкти: шукає work_N з будь-яким розширенням; якщо файлу ще немає — лишається сіра заглушка
 document.querySelectorAll('.proj img[data-src]').forEach(img => {
-  const exts = ['png', 'jpg', 'jpeg', 'gif', 'webp'];
+  const all = ['png', 'jpg', 'jpeg', 'gif', 'webp'];
+  const exts = [window.__projExt, ...all].filter(Boolean).filter((e, i, arr) => arr.indexOf(e) === i);
   let k = 0;
   img.loading = 'lazy';
   img.decoding = 'async';
-  img.onload = () => img.classList.add('is-loaded');
+  img.onload = () => { window.__projExt = exts[k]; img.classList.add('is-loaded'); };
   img.onerror = () => {
     k++;
     if (k < exts.length) img.src = img.dataset.src + '.' + exts[k];
@@ -1306,6 +1326,15 @@ if (toggle && links) {
     hide();
     try { sessionStorage.setItem('fnClosed', '1'); } catch (e) {}
   });
+})();
+
+// пауза анімацій hero, коли він поза екраном
+(function () {
+  const hero = document.getElementById('hero');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(entries => {
+    hero.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+  }).observe(hero);
 })();
 </script>
 </body>
