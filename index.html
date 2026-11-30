@@ -815,6 +815,110 @@ html.lb-open{ overflow: hidden !important; }
     font-weight: 400;
     font-style: normal;
   }
+
+/* =====================================================
+   НОВЕ: фіксована навігація — горизонтальна пігулка
+   ===================================================== */
+.fixed-nav{
+  position: fixed;
+  right: 20px;                      /* прикріплена до правого краю */
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;                      /* нижче шапки (100) і lightbox (300) */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(640px, calc(100% - 40px));
+  padding: 8px;
+  border-radius: 999px;
+  background: #F8CDB8;              /* персиковий із макета; підправте піпеткою */
+  box-shadow: 0 10px 30px rgba(60,30,40,.15);
+}
+.fn-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s ease, color .2s ease;
+}
+.fn-icon{ flex: none; width: 18px; height: 18px; margin-right: 8px; }
+.fn-btn:hover{ transform: translateY(-2px); }
+.fn-btn--outline{ border-color: var(--ink); color: var(--ink); background: transparent; }
+.fn-btn--outline:hover{ background: var(--ink); color: #fff; }
+.fn-btn--white{ background: #fff; color: var(--ink); }
+.fn-btn--white:hover{ color: #FF6A00; }
+.fn-btn--cta{
+  flex: 1 1 auto;                   /* розтягується на всю решту ширини */
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px 0 24px;
+  background: #FF6A00;              /* оранжевий із макета */
+  color: #fff;
+  font-weight: 600;
+}
+.fn-btn--cta:hover{ background: var(--accent); }
+.fn-arrow{
+  flex: none;
+  width: 40px; height: 40px;
+  padding: 10px;
+  border-radius: 50%;
+  background: #fff;
+  color: #FF6A00;
+}
+
+
+/* кнопка закриття панелі: просто хрестик над правим краєм */
+.fn-close{
+  position: absolute;
+  top: -34px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;       /* зона натискання */
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(255,255,255,.9);
+  transition: transform .2s ease, color .2s ease;
+}
+.fn-close:hover{ color: #FF6A00; transform: scale(1.15); }
+@media (max-width: 520px){
+  .fn-close{ top: -36px; right: 4px; width: 36px; height: 36px; font-size: 28px; }
+}
+.fixed-nav.is-hidden{ display: none; }
+
+/* ховаємо під час перегляду робіт */
+html.lb-open .fixed-nav{ display: none; }
+
+/* щоб панель не закривала футер */
+footer{ padding-bottom: 96px; }
+html.fn-closed footer{ padding-bottom: 28px; }
+
+/* вужчі екрани: той самий ряд, лише компактніше */
+@media (max-width: 520px){
+  .fixed-nav{ gap: 6px; padding: 6px; right: 8px; width: calc(100% - 16px); }
+  .fn-btn{ height: 44px; padding: 0 12px; font-size: 13px; }
+  .fn-icon{ width: 15px; height: 15px; margin-right: 5px; }
+  .fn-btn--cta{ padding: 0 4px 0 14px; gap: 6px; }
+  .fn-arrow{ width: 34px; height: 34px; padding: 8px; }
+}
+@media (max-width: 360px){
+  .fn-btn{ padding: 0 9px; font-size: 12px; }
+  .fn-btn--cta{ padding: 0 3px 0 10px; }
+  .fn-arrow{ width: 30px; height: 30px; padding: 7px; }
+}
 </style>
 </head>
 <body>
@@ -1035,6 +1139,19 @@ html.lb-open{ overflow: hidden !important; }
   <div>© 2026</div>
 </footer>
 
+<!-- НОВЕ: фіксована навігація -->
+<nav class="fixed-nav" id="fixed-nav" aria-label="Швидкі дії">
+  <button class="fn-close" type="button" aria-label="Закрити панель">&times;</button>
+  <a class="fn-btn fn-btn--outline" href="https://t.me/merilberi_design" target="_blank" rel="noopener"><svg class="fn-icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg><span>Telegram</span></a>
+  <a class="fn-btn fn-btn--white" href="#projects">Ціни та етапи</a>
+  <a class="fn-btn fn-btn--cta" href="https://t.me/merilberi_design" target="_blank" rel="noopener">
+    <span>Замовити проєкт</span>
+    <svg class="fn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</nav>
+
 <!-- НОВЕ: збільшена робота (lightbox) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд роботи">
   <button class="lightbox__btn lightbox__close" type="button" aria-label="Закрити">&times;</button>
@@ -1170,6 +1287,22 @@ if (toggle && links) {
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 }
+
+// фіксована панель: закриття хрестиком (пам'ятається до кінця сесії)
+(function () {
+  const nav = document.getElementById('fixed-nav');
+  if (!nav) return;
+  const closeBtn = nav.querySelector('.fn-close');
+  const hide = () => {
+    nav.classList.add('is-hidden');
+    document.documentElement.classList.add('fn-closed');
+  };
+  try { if (sessionStorage.getItem('fnClosed') === '1') hide(); } catch (e) {}
+  closeBtn.addEventListener('click', () => {
+    hide();
+    try { sessionStorage.setItem('fnClosed', '1'); } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>
