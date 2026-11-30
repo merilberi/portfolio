@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Послуги — design_meril_beri</title>
 <meta name="description" content="Послуги: SMM-дизайн, упаковка і мерч, дизайн бренду, 3D-моделювання, 2D-графіка, поліграфія. Як ми працюємо: 5 прозорих етапів.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,7 +96,8 @@
   }
   .svc-lede{ max-width: 560px; font-size: 20px; font-weight: 300; line-height: 1.5; }
 
-  .cards{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .sr-only{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .cards{ margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
   .card{
     display: flex; flex-direction: column; gap: 16px;
     min-height: 360px; padding: 32px;
@@ -195,11 +197,7 @@
 </header>
 
 <main id="main" class="svc">
-
-  <section class="svc-hero">
-    <h1 class="svc-title">Послуги</h1>
-    <p class="svc-lede">❀</p>
-  </section>
+  <h1 class="sr-only">Послуги</h1>
 
   <section class="cards" aria-label="Послуги">
     <article class="card"><img class="num-img" src="телефон.png" alt="" loading="lazy"><h3>SMM-дизайн</h3><p>Візуал, за яким вас впізнають у стрічці.</p><ul><li>оформлення профілю</li><li>контент-план</li><li>обкладинки Reels</li><li>рекламні банери</li></ul><div class="price">від [ЦІНА] ₴</div></article>
@@ -211,7 +209,7 @@
   </section>
 
   <section id="stages" aria-label="Етапи роботи">
-    <h2 class="h2-mono">Як працюю</h2>
+    <h2 class="h2-mono">Як ми працюємо</h2>
     <p class="h2-sub">5 прозорих етапів</p>
     <div>
       <div class="row"><div class="rl"><b>01</b><span>знайомство та бриф</span></div><p>Обговорюємо вашу задачу, цілі бізнесу та референси. Я ставлю уточнювальні запитання, формую кошторис і фіксую терміни.</p></div>
