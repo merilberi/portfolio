@@ -104,9 +104,9 @@
     transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
   }
   .card:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px rgba(60,30,40,.14); }
-  .num{ font-family: var(--mono) !important; font-weight: 300; font-size: 28px; color: var(--accent-text); }
+  .num-img{ display: block; align-self: flex-start; height: 72px; width: auto; max-width: 100%; object-fit: contain; }
   .card h3{ font-size: 26px; }
-  .card p{ color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .card p{ color: var(--accent-text); font-size: 16px; line-height: 1.5; }
   .card ul{ display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .card li::before{ content: "— "; color: var(--accent-text); }
   .price{
@@ -203,12 +203,12 @@
   </section>
 
   <section class="cards" aria-label="Послуги">
-    <article class="card"><span class="num">01</span><h3>SMM-дизайн</h3><p>Візуал, за яким вас впізнають у стрічці.</p><ul><li>оформлення профілю</li><li>контент-план</li><li>обкладинки Reels</li><li>рекламні банери</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><span class="num">02</span><h3>Дизайн упаковки і мерчу</h3><p>Упаковка й речі, які хочеться взяти в руки.</p><ul><li>етикетки й коробки</li><li>стікери</li><li>мерч</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><span class="num">03</span><h3>Дизайн бренду</h3><p>Айдентика, що працює скрізь і довго.</p><ul><li>логотип</li><li>палітра й шрифти</li><li>брендбук</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><span class="num">04</span><h3>3D-моделювання</h3><p>Об'ємні моделі й візуалізації для проєктів.</p><ul><li>3D-моделі</li><li>візуалізації</li><li>анімація</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><span class="num">05</span><h3>2D-графіка</h3><p>Ілюстрації з характером.</p><ul><li>ілюстрації</li><li>персонажі</li><li>гіфки</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><span class="num">06</span><h3>Дизайн поліграфії</h3><p>Друковане, що виглядає так само добре, як на екрані.</p><ul><li>візитівки й флаєри</li><li>плакати</li><li>меню й буклети</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="images/телефон.png" alt="" loading="lazy"><h3>SMM-дизайн</h3><p>Візуал, за яким вас впізнають у стрічці.</p><ul><li>оформлення профілю</li><li>контент-план</li><li>обкладинки Reels</li><li>рекламні банери</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="images/кінь.png" alt="" loading="lazy"><h3>Дизайн упаковки і мерчу</h3><p>Упаковка й речі, які хочеться взяти в руки.</p><ul><li>етикетки й коробки</li><li>стікери</li><li>мерч</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="images/скриня.png" alt="" loading="lazy"><h3>Дизайн бренду</h3><p>Айдентика, що працює скрізь і довго.</p><ul><li>логотип</li><li>палітра й шрифти</li><li>брендбук</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="images/кубики.png" alt="" loading="lazy"><h3>3D-моделювання</h3><p>Об'ємні моделі й візуалізації для проєктів.</p><ul><li>3D-моделі</li><li>візуалізації</li><li>анімація</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="images/булка.png" alt="" loading="lazy"><h3>2D-графіка</h3><p>Ілюстрації з характером.</p><ul><li>ілюстрації</li><li>персонажі</li><li>гіфки</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="images/гранат.png" alt="" loading="lazy"><h3>Дизайн поліграфії</h3><p>Друковане, що виглядає так само добре, як на екрані.</p><ul><li>візитівки й флаєри</li><li>плакати</li><li>меню й буклети</li></ul><div class="price">від [ЦІНА] ₴</div></article>
   </section>
 
   <section id="stages" aria-label="Етапи роботи">
