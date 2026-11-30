@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Послуги — design_meril_beri</title>
+<meta name="description" content="Послуги: SMM-дизайн, упаковка і мерч, дизайн бренду, 3D-моделювання, 2D-графіка, поліграфія. Як ми працюємо: 5 прозорих етапів.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink: #16181A;
+    --muted: #4B4C45;
+    --accent: #FF4B1F;
+    --accent-text: #C2410C;      /* темніший оранжевий для тексту (контраст) */
+    --font: "Noto Sans", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  *, *::before, *::after{ box-sizing: border-box; font-family: var(--font) !important; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+  html, body{ max-width: 100%; overflow-x: hidden; }
+  @supports (overflow: clip){ html, body{ overflow-x: clip; } }
+  body{ margin: 0; background: transparent !important; color: var(--ink); }
+  h1,h2,h3{ margin: 0; line-height: 1.05; letter-spacing: -0.01em; font-weight: 600; }
+  p{ margin: 0; }
+  a{ color: inherit; }
+  ul{ margin: 0; padding: 0; list-style: none; }
+  button{ font-family: inherit; cursor: pointer; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip-link{ position: absolute; top: -40px; left: 8px; z-index: 200; background: var(--ink); color: #fff; padding: 8px 14px; font-size: .9rem; }
+  .skip-link:focus{ top: 46px; }
+
+  /* фон-туман розміром з екран (як на головній) */
+  #fog-bg{ position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #F4F1EF; }
+
+  /* ---------- header + меню (як на головній) ---------- */
+  header{
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,.5);
+    backdrop-filter: blur(5px);
+    overflow-x: clip;
+  }
+  header a, header nav a, .nav-links a, header ul a{ font-weight: 300 !important; font-size: 22px !important; }
+  .nav{ display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 50px; }
+  .logo{ text-decoration: none; }
+  .logo-img{ height: 90px; width: auto; display: block; }
+  .nav-links{
+    position: absolute; top: 100%; right: 0;
+    width: min(320px, 100vw);
+    height: calc(100vh - 122px);
+    height: calc(100dvh - 122px);
+    display: flex; flex-direction: column;
+    gap: clamp(36px, 7vh, 80px);
+    padding: 40px 32px 40px 36px;
+    overflow-y: auto;
+    background: rgba(255,255,255,.55);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s;
+  }
+  .nav-links.is-open{
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transform: translateX(0); visibility: visible;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s;
+  }
+  .nav-links a{ display: flex; align-items: flex-end; gap: 6px; text-decoration: none; padding: 0; }
+  .nav-folder{ display: block; width: 84px; height: auto; flex: none; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .nav-folder--faq{ width: 100px; margin-top: -20px; }
+  .nav-label{ margin-bottom: 14px; padding: 6px 10px; background: #fff; color: #111; font-size: 16px; font-weight: 400; line-height: 1.2; transition: color .15s ease; }
+  .nav-links a:hover .nav-folder{ transform: translateY(-4px) rotate(-3deg); }
+  .nav-links a:hover .nav-label{ color: var(--accent); }
+  .nav-toggle{ display: block; background: none; border: none; padding: 4px 0; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .nav-toggle:hover{ transform: translateY(-2px) rotate(-2deg); }
+  .nav-toggle img{ display: block; height: 70px; width: auto; }
+  @media (max-width: 760px){
+    .nav{ padding: 16px 20px; }
+    .nav-links{ gap: 36px; padding-top: 28px; }
+  }
+
+  /* ---------- сторінка «Послуги» ---------- */
+  .svc{ max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+  .svc-hero{ padding: 56px 0 48px; display: flex; flex-direction: column; gap: 20px; }
+  .svc-title{
+    font-family: var(--mono) !important;
+    font-weight: 200;
+    font-size: clamp(56px, 12vw, 176px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .svc-lede{ max-width: 560px; font-size: 20px; font-weight: 300; line-height: 1.5; }
+
+  .cards{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .card{
+    display: flex; flex-direction: column; gap: 16px;
+    min-height: 360px; padding: 32px;
+    background: rgba(255,255,255,.62);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  }
+  .card:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px rgba(60,30,40,.14); }
+  .num{ font-family: var(--mono) !important; font-weight: 300; font-size: 28px; color: var(--accent-text); }
+  .card h3{ font-size: 26px; }
+  .card p{ color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .card ul{ display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .card li::before{ content: "— "; color: var(--accent-text); }
+  .price{
+    margin-top: auto; padding-top: 16px;
+    border-top: 1px solid rgba(22,24,26,.2);
+    font-family: var(--mono) !important; font-size: 15px;
+  }
+
+  #stages{ padding: 96px 0 24px; scroll-margin-top: 110px; }
+  .h2-mono{ font-family: var(--mono) !important; font-weight: 200; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: 0; margin-bottom: 12px; }
+  .h2-sub{ font-size: 20px; font-weight: 300; margin-bottom: 40px; }
+  .row{ display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--ink); }
+  .rl{ flex: 0 1 420px; display: flex; align-items: baseline; gap: 20px; }
+  .rl b{ font-family: var(--mono) !important; font-weight: 300; font-size: 40px; color: var(--accent-text); }
+  .rl span{ font-size: 24px; font-weight: 600; }
+  .row p{ flex: 1 1 360px; font-size: 17px; line-height: 1.55; color: #33342E; }
+
+  .cta{
+    margin-top: 72px; padding: 48px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 32px;
+    background: rgba(255,255,255,.62);
+  }
+  .cta h2{ max-width: 480px; font-size: clamp(28px, 3.2vw, 44px); font-weight: 300; line-height: 1.15; }
+  .pill{
+    display: flex; align-items: center; gap: 10px;
+    flex: 0 1 560px; min-width: 0;
+    padding: 8px; border-radius: 999px; background: #F8CDB8;
+  }
+  .pill a{
+    display: flex; align-items: center; justify-content: center;
+    height: 52px; padding: 0 22px; border-radius: 999px;
+    text-decoration: none; font-size: 16px; font-weight: 600; white-space: nowrap;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s ease, color .2s ease;
+  }
+  .pill a:hover{ transform: translateY(-2px); }
+  .pill .p-out{ border: 1px solid var(--ink); gap: 8px; }
+  .pill .p-out:hover{ background: var(--ink); color: #fff; }
+  .pill .p-cta{ flex: 1 1 auto; justify-content: space-between; padding: 0 6px 0 24px; background: #D94F00; color: #fff; }
+  .pill .p-cta:hover{ background: var(--accent); }
+  .p-ico{ width: 18px; height: 18px; flex: none; }
+  .p-arrow{ width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: #fff; color: #D94F00; flex: none; }
+
+  footer{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 40px 0 48px; font-family: var(--mono) !important; font-size: 14px; font-weight: 300; color: var(--muted); }
+  footer a{ text-decoration: none; color: var(--muted); }
+  footer a:hover{ color: var(--ink); }
+
+  @media (max-width: 760px){
+    .svc{ padding: 0 20px; }
+    .svc-hero{ padding: 36px 0 32px; }
+    .svc-lede{ font-size: 17px; }
+    .card{ min-height: 0; padding: 24px; }
+    #stages{ padding-top: 64px; }
+    .rl span{ font-size: 21px; }
+    .cta{ margin-top: 48px; padding: 28px 20px; }
+  }
+  @media (max-width: 520px){
+    .pill{ gap: 4px; padding: 5px; flex-basis: 100%; }
+    .pill a{ height: 44px; padding: 0 10px; font-size: 13px; }
+    .p-ico{ width: 13px; height: 13px; }
+    .pill .p-cta{ padding: 0 3px 0 11px; gap: 4px; }
+    .p-arrow{ width: 34px; height: 34px; padding: 8px; }
+  }
+  @media (max-width: 340px){
+    .pill .p-out span{ display: none; }
+    .p-ico{ width: 16px; height: 16px; }
+  }
+</style>
+</head>
+<body>
+<div id="fog-bg" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html#hero"><img src="images/logo_09_09.png" alt="Назва бренду" class="logo-img"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Відкрити меню">
+      <img src="images/vty.png" alt="Меню">
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="services.html"><img class="nav-folder" src="images/folder-zebra.png" alt=""><span class="nav-label">послуги</span></a></li>
+      <li><a href="index.html#projects"><img class="nav-folder" src="images/folder-grass.png" alt=""><span class="nav-label">роботи</span></a></li>
+      <li><a href="#footer"><img class="nav-folder" src="images/folder-leopard.png" alt=""><span class="nav-label">контакти</span></a></li>
+      <li><a href="index.html#about"><img class="nav-folder" src="images/folder-pink.png" alt=""><span class="nav-label">про мене</span></a></li>
+      <li><a href="faq.html"><img class="nav-folder nav-folder--faq" src="images/такса FAQ.png" alt=""><span class="nav-label">FAQ</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="svc">
+
+  <section class="svc-hero">
+    <h1 class="svc-title">Послуги</h1>
+    <p class="svc-lede">Дизайн для соцмереж, упаковки, брендів і поліграфії. Люблю свій стиль, але ваш проєкт — ваші правила ❀</p>
+  </section>
+
+  <section class="cards" aria-label="Послуги">
+    <article class="card"><span class="num">01</span><h3>SMM-дизайн</h3><p>Візуал, за яким вас впізнають у стрічці.</p><ul><li>оформлення профілю</li><li>контент-план</li><li>обкладинки Reels</li><li>рекламні банери</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><span class="num">02</span><h3>Дизайн упаковки і мерчу</h3><p>Упаковка й речі, які хочеться взяти в руки.</p><ul><li>етикетки й коробки</li><li>стікери</li><li>мерч</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><span class="num">03</span><h3>Дизайн бренду</h3><p>Айдентика, що працює скрізь і довго.</p><ul><li>логотип</li><li>палітра й шрифти</li><li>брендбук</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><span class="num">04</span><h3>3D-моделювання</h3><p>Об'ємні моделі й візуалізації для проєктів.</p><ul><li>3D-моделі</li><li>візуалізації</li><li>анімація</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><span class="num">05</span><h3>2D-графіка</h3><p>Ілюстрації з характером.</p><ul><li>ілюстрації</li><li>персонажі</li><li>гіфки</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><span class="num">06</span><h3>Дизайн поліграфії</h3><p>Друковане, що виглядає так само добре, як на екрані.</p><ul><li>візитівки й флаєри</li><li>плакати</li><li>меню й буклети</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+  </section>
+
+  <section id="stages" aria-label="Етапи роботи">
+    <h2 class="h2-mono">Як ми працюємо</h2>
+    <p class="h2-sub">5 прозорих етапів</p>
+    <div>
+      <div class="row"><div class="rl"><b>01</b><span>знайомство та бриф</span></div><p>Обговорюємо вашу задачу, цілі бізнесу та референси. Я ставлю уточнювальні запитання, формую кошторис і фіксую терміни.</p></div>
+      <div class="row"><div class="rl"><b>02</b><span>передоплата та старт</span></div><p>Бронюємо місце в графіку після внесення 50% передоплати. Я занурююся в нішу, аналізую конкурентів і готую візуальний напрямок.</p></div>
+      <div class="row"><div class="rl"><b>03</b><span>перша презентація</span></div><p>Показую 2–3 продумані концепції на реальних прикладах (мокапах), щоб ви одразу бачили, як дизайн житиме в реальності, а не просто на білому фоні.</p></div>
+      <div class="row"><div class="rl"><b>04</b><span>доопрацювання та деталі</span></div><p>Вносимо правки в обраний варіант (у вартість закладено 2–3 ітерації безкоштовних правок), шліфуємо композицію, кольори й типографіку.</p></div>
+      <div class="row"><div class="rl"><b>05</b><span>фінальний розрахунок і файли</span></div><p>Після оплати другої частини (50%) ви отримуєте впорядковану папку з усіма вихідними файлами, шрифтами та інструкцією з використання.</p></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-label="Зв'язатися">
+    <h2>Обговоримо ваш проєкт?</h2>
+    <div class="pill">
+      <a class="p-out" href="https://t.me/merilberi_design" target="_blank" rel="noopener">
+        <svg class="p-ico" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a class="p-cta" href="https://t.me/merilberi_design" target="_blank" rel="noopener">
+        <span>Замовити проєкт</span>
+        <svg class="p-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <span>© 2026</span>
+    <a href="https://t.me/merilberi_design" target="_blank" rel="noopener">t.me/merilberi_design</a>
+  </footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  VANTA.FOG({
+    el: "#fog-bg",
+    mouseControls: !isMobile,
+    touchControls: false,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    scale: 1.0,
+    scaleMobile: 2.0,
+    highlightColor: 0xffffff,
+    midtoneColor: 0xc3beba,
+    lowlightColor: 0x91415e,
+    baseColor: 0xffffff,
+    blurFactor: 0.45,
+    speed: 0.5,
+    zoom: 1.28
+  });
+});
+
+// меню
+const toggle = document.querySelector('.nav-toggle');
+const links = document.getElementById('nav-links');
+if (toggle && links) {
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  const closeMenu = () => {
+    links.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+}
+</script>
+</body>
+</html>
