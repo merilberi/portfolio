@@ -207,7 +207,7 @@
   position: relative;
   width: 100%;
   max-width: none;
-  min-height: 660px; /* Збільшіть під свої потреби */
+  min-height: 608px; /* Збільшіть під свої потреби */
   margin: 0;
   padding: 0 0 40px 0; /* було 80px: зменшено, щоб нік групи був ближче до анімацій */
   overflow: hidden;
@@ -215,37 +215,9 @@
   border-top: none;
   border-bottom: none;
 }
-.hero-marquee{
-  position: relative;
-  z-index: 20;
-  width: 100%;
-  overflow: hidden;
-  padding: 10px 0 12px;
-  border-bottom: 1px solid rgba(255,126,76,.18);
-}
-.hero-marquee__track{
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-  will-change: transform;
-  animation: marqueeMove 28s linear infinite;
-}
-.hero-marquee__text{
-  display: inline-block;
-  padding-right: 42px;
-  color: #ef9b76;
-  font-size: clamp(1.15rem,1.8vw,1.75rem);
-  font-weight: 300;
-  letter-spacing: .01em;
-}
-.hero-marquee:hover .hero-marquee__track{ animation-play-state: paused; }
-@keyframes marqueeMove{
-  from{ transform: translateX(0); }
-  to{ transform: translateX(-50%); }
-}
 .hero-title-row{
   position: absolute;
-  top: 82px;
+  top: 30px;
   left: 50%;
   z-index: 10;
   display: flex;
@@ -327,12 +299,12 @@
   transform: scale(1.1) rotate(2deg);
   filter: drop-shadow(0 18px 15px rgba(50,30,30,.18));
 }
-.floating-object--pomegranate{ top:165px; left:14%; width:clamp(110px,12vw,175px); animation-delay:-1s; animation-duration:7.5s; }
-.floating-object--dice{ top:230px; left:50%; width:clamp(90px,10vw,145px); animation-delay:-3.5s; animation-duration:6.5s; }
-.floating-object--chest{ top:175px; right:8%; width:clamp(145px,16vw,235px); animation-delay:-2.2s; animation-duration:8s; }
-.floating-object--horse{ top:355px; left:5%; width:clamp(90px,9vw,135px); animation-delay:-4.4s; animation-duration:7s; }
-.floating-object--phone{ top:385px; left:38%; width:clamp(85px,8vw,120px); animation-delay:-2.8s; animation-duration:8.5s; }
-.floating-object--bun{ top:360px; right:21%; width:clamp(120px,13vw,190px); animation-delay:-5.2s; animation-duration:7.8s; }
+.floating-object--pomegranate{ top:113px; left:14%; width:clamp(110px,12vw,175px); animation-delay:-1s; animation-duration:7.5s; }
+.floating-object--dice{ top:178px; left:50%; width:clamp(90px,10vw,145px); animation-delay:-3.5s; animation-duration:6.5s; }
+.floating-object--chest{ top:123px; right:8%; width:clamp(145px,16vw,235px); animation-delay:-2.2s; animation-duration:8s; }
+.floating-object--horse{ top:303px; left:5%; width:clamp(90px,9vw,135px); animation-delay:-4.4s; animation-duration:7s; }
+.floating-object--phone{ top:333px; left:38%; width:clamp(85px,8vw,120px); animation-delay:-2.8s; animation-duration:8.5s; }
+.floating-object--bun{ top:308px; right:21%; width:clamp(120px,13vw,190px); animation-delay:-5.2s; animation-duration:7.8s; }
 @keyframes objectDrift{
   0%,100%{ translate: 0 0; }
   25%{ translate: 12px -8px; }
@@ -351,7 +323,7 @@
   left: 50%;
   z-index: 40;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 0;
   background: #fff;
   color: #111;
   box-shadow: 0 4px 12px rgba(0,0,0,.15);
@@ -369,7 +341,7 @@
   transform: translate(-50%,0);
 }
 @media (max-width:900px){
-  .hero{ min-height:570px; }
+  .hero{ min-height:518px; }
   .floating-object--pomegranate{ left:8%; }
   .floating-object--dice{ left:48%; }
   .floating-object--chest{ right:4%; }
@@ -387,7 +359,6 @@
     margin: 30px auto 36px;
     transform: none;
   }
-  .hero-marquee__text{ font-size:1.05rem; }
   .tools{
     position: relative;
     inset: auto;
@@ -411,7 +382,6 @@
   }
 }
 @media (prefers-reduced-motion:reduce){
-  .hero-marquee__track,
   .floating-object,
   .floating-object img{ animation:none !important; }
 }
@@ -574,7 +544,7 @@
 .proj{
   position: relative;
   overflow: hidden;
-  border-radius: clamp(8px, 1.2vw, 16px);
+  border-radius: 0;
   background: #d9d9d9;                    /* сіра заглушка, поки немає картинки */
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
 }
@@ -638,7 +608,7 @@ html.lb-open{ overflow: hidden !important; }
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: clamp(8px, 1.2vw, 16px);
+  border-radius: 0;
   box-shadow: 0 30px 80px rgba(0,0,0,.45);
   transform: scale(.94);
   transition: transform .35s cubic-bezier(.2,.8,.2,1);
@@ -662,12 +632,26 @@ html.lb-open{ overflow: hidden !important; }
 .lightbox__close{ top: 20px; right: 20px; }
 .lightbox__prev{ left: 20px; top: 50%; margin-top: -24px; }
 .lightbox__next{ right: 20px; top: 50%; margin-top: -24px; }
+
+/* стрілки «назад / далі»: контурна і залита оранжева */
+.lightbox__prev,
+.lightbox__next{
+  width: 56px; height: 56px;
+  margin-top: -28px;
+  border: 1.5px solid var(--accent);
+}
+.lightbox__btn svg{ display: block; width: 52%; height: 52%; }
+.lightbox__prev{ background: transparent; color: var(--accent); }
+.lightbox__next{ background: var(--accent); color: #fff; }
+.lightbox__prev:hover{ background: var(--accent); color: #fff; transform: scale(1.06); }
+.lightbox__next:hover{ background: #E03E14; border-color: #E03E14; transform: scale(1.06); }
 @media (max-width: 600px){
   .lightbox{ padding: 12px; }
   .lightbox__btn{ width: 42px; height: 42px; font-size: 22px; }
   .lightbox__close{ top: 12px; right: 12px; }
   .lightbox__prev{ left: 8px; }
   .lightbox__next{ right: 8px; }
+  .lightbox__prev, .lightbox__next{ width: 44px; height: 44px; margin-top: -22px; }
 }
 
 /* =====================================================
@@ -758,7 +742,7 @@ html.lb-open{ overflow: hidden !important; }
   display: grid;
   place-items: center;
   width: 3.8vw; height: 3.8vw;
-  border-radius: .8vw;
+  border-radius: 0;
   font-family: var(--font) !important;
   font-weight: 700;
   font-size: 2vw;
@@ -794,7 +778,7 @@ html.lb-open{ overflow: hidden !important; }
   .about-tools .tools-label:not(:first-child){ margin-top: 40px; }
   .icon-row{ grid-template-columns: repeat(4, 52px); gap: 24px 28px; }
   .icon-row--small{ grid-template-columns: repeat(3, 40px); gap: 24px; }
-  .icon{ width: 52px; height: 52px; border-radius: 10px; font-size: 26px; }
+  .icon{ width: 52px; height: 52px; border-radius: 0; font-size: 26px; }
   .icon--small{ width: 40px; height: 40px; }
   .about-photo{ margin-top: 0; max-width: 420px; }
 }
@@ -826,8 +810,7 @@ html.lb-open{ overflow: hidden !important; }
   pointer-events: none;
 }
 .hero.is-offscreen .floating-object,
-.hero.is-offscreen .floating-object img,
-.hero.is-offscreen .hero-marquee__track{ animation-play-state: paused; }
+.hero.is-offscreen .floating-object img{ animation-play-state: paused; }
 
 /* =====================================================
    НОВЕ: фіксована навігація — горизонтальна пігулка
@@ -964,13 +947,6 @@ html.fn-closed footer{ padding-bottom: 28px; }
 
   <!-- HERO — без змін -->
   <section id="hero" class="hero">
-    <div class="hero-marquee" aria-label="Напрями дизайну">
-      <div class="hero-marquee__track">
-        <span class="hero-marquee__text">SMMдизайн✦　 дизайн упаковки і мерчу❀　 дизайн бренду❆　 3Dmodeling☆　 2Dграфіка☯　 дизайн поліграфії✟　</span>
-        <span class="hero-marquee__text" aria-hidden="true">SMMдизайн✦　 дизайн упаковки і мерчу❀　 дизайн бренду❆　 3Dmodeling☆　 2Dграфіка☯　 дизайн поліграфії✟　</span>
-      </div>
-    </div>
-
     <div class="hero-title-row">
       <img src="animation.gif" alt="Анімація" class="mini-gif">
       <h1>напишіть мені <span>щоб обговорити проєкт</span> або отримати бриф</h1>
@@ -1173,9 +1149,9 @@ html.fn-closed footer{ padding-bottom: 28px; }
 <!-- НОВЕ: збільшена робота (lightbox) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд роботи">
   <button class="lightbox__btn lightbox__close" type="button" aria-label="Закрити">&times;</button>
-  <button class="lightbox__btn lightbox__prev" type="button" aria-label="Попередня робота">&#8249;</button>
+  <button class="lightbox__btn lightbox__prev" type="button" aria-label="Попередня робота"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <img class="lightbox__img" id="lightbox-img" alt="">
-  <button class="lightbox__btn lightbox__next" type="button" aria-label="Наступна робота">&#8250;</button>
+  <button class="lightbox__btn lightbox__next" type="button" aria-label="Наступна робота"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 
 <!-- Three.js та Vanta.js (Fog) -->
