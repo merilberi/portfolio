@@ -7,53 +7,38 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 
 <style>
-  /* Шрифт для напису «Проєкти». Файл має лежати в папці fonts/ поруч із цією сторінкою */
-  @font-face{
-    font-family: "AnastasiaScript";
-    src: url("fonts/AnastasiaScript.woff2") format("woff2"),   /* легший файл, вантажиться швидше */
-         url("fonts/AnastasiaScript.ttf") format("truetype");  /* запасний для старих браузерів */
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
   :root{
     --ink: #16181A;
-    --muted: #63645C;
-    --accent: #FF4B1F;
-    --line: #E9A79A;              /* тонкі рожеві лінії над і під слайдером */
+    --orange: #FF6B00;
     --font: "Noto Sans", sans-serif;
-    --script: "AnastasiaScript", "Marck Script", cursive;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --top: clamp(72px, 10vw, 110px);    /* відступ від верху до банера (видно туман) */
+    --pager-h: 96px;                    /* висота перемикача під банером */
+    --pad-x: clamp(20px, 7vw, 110px);
   }
   *{ box-sizing: border-box; }
   html{
-    scroll-behavior: smooth;
-    background: #f1ecec; /* резервний фон, якщо Vanta не завантажиться */
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-    *{ transition-duration: .001ms !important; }
+    background: #f1ecec;                /* запасний фон, якщо Vanta не завантажиться */
+    scroll-snap-type: y mandatory;      /* скрол «прилипає» до кожного проєкту */
   }
   body{
     margin: 0;
-    background: transparent !important;
+    background: transparent;
     color: var(--ink);
-    display: flow-root;
-    min-height: 100vh;
     font-family: var(--font);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  main{ background: transparent !important; }
   a{ color: inherit; }
   img{ display: block; max-width: 100%; }
   button{ font-family: inherit; cursor: pointer; }
-  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  :focus-visible{ outline: 2px solid var(--orange); outline-offset: 3px; }
+  #fog{ position: fixed; inset: 0; z-index: -1; }
 
-  /* ===== ШАПКА (без змін) ===== */
+  /* ===== ШАПКА ===== */
   .bar{
     position: fixed; top: 16px; left: 16px; right: 16px; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
@@ -61,142 +46,133 @@
   }
   .bar > *{ pointer-events: auto; }
   .bar-center{
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #fff;
-    width: 15px;
-    height: 15px;
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    color: #555;
+    position: absolute; left: 50%; transform: translateX(-50%);
+    background: #fff; width: 15px; height: 15px; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: #555;
   }
   .bar .back{
     background: #fff; padding: 2px 8px; border-radius: 2px;
     font-size: .9rem; text-decoration: none; color: var(--ink);
   }
   .bar-avatar{ position: relative; width: 85px; height: 85px; }
-  .bar-avatar img{
-    width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-  }
+  .bar-avatar img{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
   .bar-tag{
-    position: absolute;
-    bottom: 2px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #fff;
-    padding: 2px 8px;
-    border-radius: 2px;
-    font-size: .75rem;
-    white-space: nowrap;
+    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    background: #fff; padding: 2px 8px; border-radius: 2px;
+    font-size: .75rem; white-space: nowrap;
   }
 
-  /* ===== Заголовок «Проєкти» ===== */
-  .projects-head{
-    padding: 120px 24px 36px;   /* 120px — щоб напис не ховався під шапкою */
-    text-align: center;
-  }
-  .projects-title{
-    margin: 0;
-    font-family: var(--script);
-    font-weight: 400;
-    font-size: clamp(6rem, 22vw, 24rem);   /* розмір напису «Проєкти»: мін., залежно від ширини екрана, макс. */
-    line-height: 1;
-    color: #fff;
-    text-shadow: 0 2px 14px rgba(0,0,0,.12);
-  }
-  .scroll-down{
-    display: inline-grid;
-    place-items: center;
-    width: 36px; height: 36px;
-    margin-top: 18px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.6);
-    color: var(--muted);
-    transition: transform .25s ease, color .2s ease;
-  }
-  .scroll-down:hover{ transform: translateY(3px); color: var(--accent); }
-  .scroll-down svg{ width: 18px; height: 18px; }
+  /* ===== Скрол-сцена: висота задається з JS (кількість проєктів × екран) ===== */
+  .track{ position: relative; }
+  .snap{ position: absolute; left: 0; width: 1px; height: 100vh; scroll-snap-align: start; pointer-events: none; }
+  .stage{ position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
-  /* ===== Слайдер проєктів ===== */
-  .slider{
+  /* ===== Банер ===== */
+  .hero{
     position: relative;
-    width: 100%;                 /* від краю до краю */
-    aspect-ratio: 2 / 1;         /* пропорції блоку зі слайдами */
-    max-height: 85vh;
+    margin-top: var(--top);
+    height: calc(100svh - var(--top) - var(--pager-h));
     min-height: 420px;
     overflow: hidden;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: #F5F3EC;         /* світлий фон під фото проєктів */
-  }
-  .slider__stage{
-    position: absolute;
-    inset: 6% 0;                 /* відступ фото проєкту від верху й низу блоку */
-  }
-  .slide{
-    position: absolute;
-    top: 0; left: 50%;
-    height: 100%;
-    width: auto;
-    max-width: 70%;
-    object-fit: contain;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity .5s ease;
-  }
-  .slide.is-active{ opacity: 1; }
-
-  .slider__btn{
-    position: absolute;
-    top: 50%;
-    z-index: 2;
     display: grid;
-    place-items: center;
-    width: clamp(40px, 4vw, 56px);
-    height: clamp(40px, 4vw, 56px);
-    padding: 0;
-    border-radius: 50%;
-    transform: translateY(-50%);
-    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
-  }
-  .slider__btn svg{ width: 45%; height: 45%; }
-  /* помаранчеві стрілки, як у макеті */
-  .slider__btn--prev{
-    left: 8%;
-    border: 1.5px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-  }
-  .slider__btn--next{
-    right: 8%;
-    border: 1.5px solid var(--accent);
-    background: var(--accent);
+    align-items: end;
+    padding: 0 var(--pad-x) clamp(28px, 3.6vw, 56px);
     color: #fff;
   }
-  .slider__btn:hover{
-    background: #B23000;
-    border-color: #B23000;
-    color: #fff;
-  }
+  .hero__media{ position: absolute; inset: 0; background: #d9d6d1; }
+  .hero__layer{ position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
+  .hero__layer img{ width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 
-  .after-space{ height: 140px; } /* порожнє місце під слайдером */
+  .hero__stack{ position: relative; z-index: 1; display: grid; }
+  .hero__item{
+    grid-area: 1 / 1;
+    align-self: end;
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: clamp(14px, 1.6vw, 24px);
+    will-change: transform, opacity;
+  }
+  .hero__badge{
+    display: inline-flex; align-items: center;
+    height: clamp(30px, 2.8vw, 42px);
+    padding: 0 clamp(16px, 1.6vw, 24px);
+    border-radius: 999px;
+    background: var(--orange); color: #fff;
+    font-size: clamp(.72rem, .9vw, .9rem);
+    letter-spacing: .02em; text-transform: uppercase;
+  }
+  .hero__title{
+    margin: 0;
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    line-height: 1.1; word-spacing: .3em;
+    text-shadow: 0 1px 12px rgba(0,0,0,.18);
+  }
+  .hero__text{
+    margin: 0; max-width: 54ch;
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(.82rem, 1.1vw, 1.05rem); line-height: 1.5;
+    text-shadow: 0 1px 8px rgba(0,0,0,.25);
+  }
+  .hero__cta{
+    display: inline-flex; align-items: center; gap: clamp(12px, 1.4vw, 20px);
+    height: clamp(44px, 4.4vw, 64px);
+    padding: 0 6px 0 clamp(20px, 2vw, 30px);
+    border-radius: 999px;
+    background: var(--orange); color: #fff; text-decoration: none;
+    font-size: clamp(.9rem, 1.1vw, 1.05rem);
+    transition: background .2s ease;
+  }
+  .hero__cta-icon{
+    display: grid; place-items: center;
+    height: calc(100% - 10px); aspect-ratio: 1;
+    border-radius: 50%; background: #fff; color: var(--orange);
+    transition: transform .2s ease;
+  }
+  .hero__cta-icon svg{ width: 55%; height: 55%; }
+  .hero__cta:hover{ background: #D65500; }
+  .hero__cta:hover .hero__cta-icon{ transform: translateX(3px); }
+
+  /* ===== Перемикач під банером ===== */
+  .pager{
+    height: var(--pager-h);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 0 var(--pad-x);
+  }
+  .pager__count{ font-family: var(--mono); font-weight: 700; font-size: .8rem; letter-spacing: .02em; }
+  .pager__dots{ display: flex; align-items: center; gap: 8px; }
+  .pager__dot{
+    width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px;
+    background: rgba(22,24,26,.18);
+  }
+  .pager__dot:hover{ background: rgba(22,24,26,.4); }
+  .pager__arrows{ display: flex; gap: 8px; justify-self: end; }
+  .pager__btn{
+    display: grid; place-items: center;
+    width: clamp(44px, 3.4vw, 52px); height: clamp(44px, 3.4vw, 52px);
+    padding: 0; border-radius: 50%;
+    border: 1px solid var(--ink); background: transparent; color: var(--ink);
+    transition: background .2s ease, color .2s ease;
+  }
+  .pager__btn svg{ width: 44%; height: 44%; }
+  .pager__btn:hover{ background: var(--ink); color: #fff; }
 
   @media (max-width: 600px){
     .bar{ top: 12px; left: 12px; right: 12px; }
     .bar-avatar{ width: 64px; height: 64px; }
     .bar-tag{ font-size: .68rem; }
-    .projects-head{ padding-top: 96px; }
-    .slider__btn--prev{ left: 4%; }
-    .slider__btn--next{ right: 4%; }
-    .slide{ max-width: 76%; }
+    .hero{ padding-top: 140px; }
+    .pager{ padding: 0 20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-snap-type: none; }
+    *{ transition-duration: .001ms !important; }
   }
 </style>
 </head>
 <body>
+
+<div id="fog" aria-hidden="true"></div>
 
 <div class="bar" id="bar">
   <a class="back" href="index.html#work">← Назад</a>
@@ -207,73 +183,148 @@
   </div>
 </div>
 
-<main>
-  <section class="projects-head">
-    <h1 class="projects-title">Проєкти</h1>
-    <a class="scroll-down" href="#slider" aria-label="Гортати до проєктів">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </section>
+<main class="track" id="track">
+  <div class="stage">
+    <header class="hero">
+      <div class="hero__media" id="heroMedia" aria-hidden="true"></div>
+      <div class="hero__stack" id="heroStack"></div>
+    </header>
 
-  <section class="slider" id="slider" aria-roledescription="carousel" aria-label="Проєкти айдентики">
-    <!-- фото проєктів по центру. Щоб додати ще одне — скопіюй рядок <img class="slide"...> -->
-    <div class="slider__stage">
-      <img class="slide is-active" src="images/menu_a_1.png" alt="Айдентика, проєкт 1" fetchpriority="high" decoding="async">
-      <img class="slide" src="images/menu_a_2.png" alt="Айдентика, проєкт 2" decoding="async">
-      <img class="slide" src="images/menu_a_3.png" alt="Айдентика, проєкт 3" decoding="async">
-      <img class="slide" src="images/menu_a_4.png" alt="Айдентика, проєкт 4" decoding="async">
-      <img class="slide" src="images/menu_a_5.png" alt="Айдентика, проєкт 5" decoding="async">
-      <img class="slide" src="images/menu_a_6.png" alt="Айдентика, проєкт 6" decoding="async">
-    </div>
-
-    <button class="slider__btn slider__btn--prev" type="button" aria-label="Попередній проєкт">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="slider__btn slider__btn--next" type="button" aria-label="Наступний проєкт">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </section>
-
-  <div class="after-space"></div>
+    <nav class="pager" aria-label="Перемикач проєктів">
+      <span class="pager__count" id="pagerCount" aria-live="polite">01 / 05</span>
+      <div class="pager__dots" id="pagerDots"></div>
+      <div class="pager__arrows">
+        <button class="pager__btn" id="pagerPrev" type="button" aria-label="Попередній проєкт">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="pager__btn" id="pagerNext" type="button" aria-label="Наступний проєкт">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
 </main>
 
 <script>
-  /* Перемикання проєктів: стрілки, клавіші ← →, свайп на телефоні */
+  /* 5 проєктів. Заміни title / text / img / href на свої. bg — запасний фон, поки немає картинки */
   (function(){
     "use strict";
-    var slider = document.getElementById("slider");
-    if (!slider) return;
-    var slides = slider.querySelectorAll(".slide");
-    var prev = slider.querySelector(".slider__btn--prev");
-    var next = slider.querySelector(".slider__btn--next");
-    var i = 0;
+    var projects = [
+      { title: "Назва проєкту", text: "Жива традиція: айдентика для «Галицької ресторації» та оформлення меню «Борщі & Пляцки»", img: "images/shapka_proektu_1.png", href: "#", bg: "linear-gradient(180deg,#f6f5f4 0%,#d9d6d1 45%,#8f8a84 100%)" },
+      { title: "Назва проєкту 2", text: "Короткий опис другого проєкту в один-два рядки.", img: "images/shapka_proektu_2.png", href: "#", bg: "linear-gradient(180deg,#f5efec 0%,#dcc9c2 45%,#8c6d66 100%)" },
+      { title: "Назва проєкту 3", text: "Короткий опис третього проєкту в один-два рядки.", img: "images/shapka_proektu_3.png", href: "#", bg: "linear-gradient(180deg,#eef0ef 0%,#c5cdc8 45%,#6f7b74 100%)" },
+      { title: "Назва проєкту 4", text: "Короткий опис четвертого проєкту в один-два рядки.", img: "images/shapka_proektu_4.png", href: "#", bg: "linear-gradient(180deg,#f3f0ea 0%,#d9cdb6 45%,#8a7a58 100%)" },
+      { title: "Назва проєкту 5", text: "Короткий опис п’ятого проєкту в один-два рядки.", img: "images/shapka_proektu_5.png", href: "#", bg: "linear-gradient(180deg,#eeedf1 0%,#c9c5d3 45%,#6e6881 100%)" }
+    ];
+    var N = projects.length;
+    var SMOOTH = 0.11;     /* «масляність» скролу: менше = плавніше й повільніше наздоганяє */
 
-    slides.forEach(function(s, n){ if (n !== 0) s.setAttribute("aria-hidden", "true"); });
+    var track = document.getElementById("track");
+    var media = document.getElementById("heroMedia");
+    var stack = document.getElementById("heroStack");
+    var count = document.getElementById("pagerCount");
+    var dotsBox = document.getElementById("pagerDots");
+    var layers = [], items = [], dots = [];
 
-    function show(n){
-      slides[i].classList.remove("is-active");
-      slides[i].setAttribute("aria-hidden", "true");
-      i = (n + slides.length) % slides.length;   /* по колу: після 6-го знову 1-й */
-      slides[i].classList.add("is-active");
-      slides[i].removeAttribute("aria-hidden");
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    function clamp(v){ return Math.max(0, Math.min(1, v)); }
+    function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }   /* easeInOutCubic */
+
+    var CTA_SVG = '<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    projects.forEach(function(p, k){
+      /* картинка-шар */
+      var L = document.createElement("div");
+      L.className = "hero__layer";
+      L.style.background = p.bg;
+      var im = document.createElement("img");
+      im.alt = ""; im.decoding = "async"; im.src = p.img;
+      if (k === 0) im.fetchPriority = "high";
+      im.addEventListener("error", function(){ im.style.display = "none"; });
+      L.appendChild(im);
+      media.appendChild(L);
+      layers.push({ el: L, img: im });
+
+      /* текст */
+      var it = document.createElement("div");
+      it.className = "hero__item";
+      var badge = document.createElement("span"); badge.className = "hero__badge"; badge.textContent = "Новий проєкт";
+      var h = document.createElement(k === 0 ? "h1" : "h2"); h.className = "hero__title"; h.textContent = p.title;
+      var t = document.createElement("p"); t.className = "hero__text"; t.textContent = p.text;
+      var a = document.createElement("a"); a.className = "hero__cta"; a.href = p.href;
+      a.innerHTML = 'Дивитися кейс<span class="hero__cta-icon" aria-hidden="true">' + CTA_SVG + '</span>';
+      it.append(badge, h, t, a);
+      stack.appendChild(it);
+      items.push(it);
+
+      /* крапка */
+      var d = document.createElement("button");
+      d.type = "button"; d.className = "pager__dot";
+      d.setAttribute("aria-label", "Проєкт " + (k + 1));
+      d.addEventListener("click", function(){ goTo(k); });
+      dotsBox.appendChild(d);
+      dots.push(d);
+
+      /* точка «прилипання» скролу */
+      var s = document.createElement("div");
+      s.className = "snap"; s.style.top = (k * 100) + "vh";
+      track.appendChild(s);
+    });
+    track.style.height = (N * 100) + "vh";
+
+    /* ----- малювання кадру: c — «плаваюче» число від 0 до N-1 ----- */
+    function render(c){
+      layers.forEach(function(l, k){
+        var f = ease(clamp(c - (k - 1)));         /* як сильно цей шар уже відкрито */
+        var g = ease(clamp(c - k));               /* як сильно його вже закриває наступний */
+        if (k > 0) l.el.style.clipPath = f >= 1 ? "none" : "inset(" + ((1 - f) * 100).toFixed(2) + "% 0 0 0)";
+        var scale = k > 0 ? 1 + (1 - f) * 0.14 : 1;
+        l.img.style.transform = "translate3d(0," + (-g * 7).toFixed(2) + "%,0) scale(" + scale.toFixed(4) + ")";
+      });
+      items.forEach(function(it, k){
+        var dlt = c - k, a = Math.abs(dlt);
+        var op = clamp(1 - a * 1.8);
+        it.style.opacity = op.toFixed(3);
+        it.style.transform = "translate3d(0," + (-dlt * 70).toFixed(1) + "px,0)";
+        it.style.visibility = op < 0.01 ? "hidden" : "visible";
+        it.style.pointerEvents = a < 0.5 ? "auto" : "none";
+      });
+      dots.forEach(function(d, k){
+        var w = clamp(1 - Math.abs(c - k));
+        d.style.width = (10 + 22 * w).toFixed(1) + "px";
+        d.style.background = "rgba(22,24,26," + (0.18 + 0.82 * w).toFixed(2) + ")";
+      });
+      count.textContent = pad(Math.round(c) + 1) + " / " + pad(N);
     }
 
-    prev.addEventListener("click", function(){ show(i - 1); });
-    next.addEventListener("click", function(){ show(i + 1); });
+    /* ----- плавне наздоганяння справжнього скролу ----- */
+    var cur = 0, raf = 0;
+    function target(){ return Math.max(0, Math.min(N - 1, window.scrollY / window.innerHeight)); }
+    function loop(){
+      var t = target();
+      cur += (t - cur) * SMOOTH;
+      if (Math.abs(t - cur) < 0.0008) cur = t;
+      render(cur);
+      raf = cur === t ? 0 : requestAnimationFrame(loop);
+    }
+    function kick(){ if (!raf) raf = requestAnimationFrame(loop); }
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
 
-    slider.addEventListener("keydown", function(e){
-      if (e.key === "ArrowLeft") show(i - 1);
-      if (e.key === "ArrowRight") show(i + 1);
+    function goTo(k){
+      k = Math.max(0, Math.min(N - 1, k));
+      window.scrollTo({ top: k * window.innerHeight, behavior: "smooth" });
+    }
+    function now(){ return Math.round(target()); }
+    document.getElementById("pagerPrev").addEventListener("click", function(){ goTo(now() - 1); });
+    document.getElementById("pagerNext").addEventListener("click", function(){ goTo(now() + 1); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft") goTo(now() - 1);
+      if (e.key === "ArrowRight") goTo(now() + 1);
     });
 
-    var x0 = null;
-    slider.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, { passive: true });
-    slider.addEventListener("touchend", function(e){
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
-      x0 = null;
-    });
+    cur = target();
+    render(cur);
   })();
 </script>
 
@@ -283,9 +334,8 @@
 <script>
 window.addEventListener('DOMContentLoaded', () => {
   if (!window.VANTA || !window.THREE) return;
-
   const fogEffect = VANTA.FOG({
-    el: "body",
+    el: "#fog",
     mouseControls: true,
     touchControls: true,
     gyroControls: false,
@@ -299,7 +349,6 @@ window.addEventListener('DOMContentLoaded', () => {
     speed: 0.5,
     zoom: 1.28
   });
-
   window.addEventListener('pagehide', () => {
     if (fogEffect && typeof fogEffect.destroy === 'function') fogEffect.destroy();
   }, { once: true });
