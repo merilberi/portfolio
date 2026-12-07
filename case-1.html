@@ -3,27 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Галицька ресторація — айдентика</title>
+<title>Ладан Ladan — айдентика</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600&family=JetBrains+Mono:wght@700&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-  @font-face{
-    font-family: "AnastasiaScript";
-    src: url("fonts/AnastasiaScript.woff2") format("woff2"),
-         url("fonts/AnastasiaScript.ttf") format("truetype");
-    font-weight: 400; font-style: normal; font-display: swap;
-  }
   :root{
     --ink: #16181A;
     --muted: #63645C;
     --orange: #FF6B00;
-    --line: #E9A79A;
     --font: "Noto Sans", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
-    --script: "AnastasiaScript", "Marck Script", cursive;
     --top: clamp(72px, 10vw, 110px);
     --pad-x: clamp(20px, 7vw, 110px);
     --ease: cubic-bezier(.77,0,.18,1);
@@ -59,89 +51,59 @@
     background: #fff; padding: 2px 8px; border-radius: 2px; font-size: .75rem; white-space: nowrap;
   }
 
-  /* ===== Спільне ===== */
-  .tag{ font-family: var(--mono); font-weight: 700; font-size: .8rem; color: var(--muted); letter-spacing: .02em; margin: 0 0 20px; }
-  .pill{
-    display: inline-flex; align-items: center; height: clamp(30px, 2.8vw, 42px);
-    padding: 0 clamp(16px, 1.6vw, 24px); border-radius: 999px;
-    background: var(--orange); color: #fff; text-decoration: none;
-    font-size: clamp(.72rem, .9vw, .9rem); letter-spacing: .02em; text-transform: uppercase;
-  }
-  .btn{
-    display: inline-flex; align-items: center; gap: clamp(12px, 1.4vw, 20px);
-    height: clamp(44px, 4.4vw, 64px); padding: 0 6px 0 clamp(20px, 2vw, 30px);
-    border-radius: 999px; background: var(--orange); color: #fff; text-decoration: none;
-    font-size: clamp(.9rem, 1.1vw, 1.05rem); transition: background .2s ease;
-  }
-  .btn__icon{
-    display: grid; place-items: center; height: calc(100% - 10px); aspect-ratio: 1;
-    border-radius: 50%; background: #fff; color: var(--orange); transition: transform .2s ease;
-  }
-  .btn__icon svg{ width: 55%; height: 55%; }
-  .btn:hover{ background: #D65500; }
-  .btn:hover .btn__icon{ transform: translateX(3px); }
-  .sec{ padding: clamp(64px, 9vw, 140px) var(--pad-x) 0; }
-  h2.big{
-    margin: 0 0 28px; max-width: 22ch;
-    font-family: var(--mono); font-weight: 700; font-size: clamp(1.6rem, 3.2vw, 2.9rem); line-height: 1.15;
-  }
-  .lead{ margin: 0; max-width: 60ch; font-size: clamp(1rem, 1.25vw, 1.2rem); }
-
   /* ===== Вступ ===== */
   .intro{ padding: var(--top) var(--pad-x) 0; }
   .intro__top{ display: flex; align-items: center; gap: 16px; margin-bottom: clamp(12px, 2vw, 28px); }
-  .intro__count{ font-family: var(--mono); font-weight: 700; font-size: .8rem; }
+  .intro__count{ font-family: var(--mono); font-weight: 700; font-size: .8rem; color: var(--muted); }
+
+  /* ЗМІНЕНО: великий заголовок у стилі «LOSER Coffee Roasters — айдентика», по лівому краю */
   .intro__title{
-    margin: 0; font-family: var(--script); font-weight: 400;
-    font-size: clamp(3.6rem, 11vw, 10.5rem); line-height: 1.02; color: #fff;
-    text-shadow: 0 2px 14px rgba(0,0,0,.12);
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-align: left;
+    color: var(--ink);
   }
+
+  /* ЗМІНЕНО: блок інформації — рядки «назва / значення» з лініями,
+     як на макеті LOSER, притиснутий до правого краю */
   .meta{
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
-    margin: clamp(32px, 5vw, 64px) 0 0; padding: 20px 0 0; border-top: 1px solid var(--line);
+    width: min(560px, 100%);
+    margin: clamp(32px, 5vw, 64px) 0 0 auto;   /* auto зліва = вирівнювання по правому краю */
+    padding: 0;
+    border-top: 1px solid rgba(22,24,26,.18);
   }
-  .meta dt{ font-family: var(--mono); font-weight: 700; font-size: .75rem; color: var(--muted); margin-bottom: 6px; }
-  .meta dd{ margin: 0; font-size: .95rem; }
+  .meta > div{
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(22,24,26,.18);
+    text-align: left;
+  }
+  .meta dt{
+    margin: 0;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: .2em;
+  }
+  .meta dd{ margin: 0; font-size: 1rem; line-height: 1.45; }
+
   .cover{ margin-top: clamp(36px, 5vw, 72px); aspect-ratio: 2 / 1; position: relative; overflow: hidden; background: linear-gradient(180deg,#f6f5f4 0%,#d9d6d1 45%,#8f8a84 100%); }
 
-  /* ===== Картинки з виїжджанням (як у банері) ===== */
+  /* ===== Картинки з виїжджанням ===== */
   .ph{ position: relative; overflow: hidden; }
   .ph img{ width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
   .js .ph{ clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease); }
   .js .ph.is-in{ clip-path: inset(0 0 0 0); }
 
-  /* ===== Галерея ===== */
-  .grid{ display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(32px, 4vw, 56px) 24px; }
-  .grid figure{ margin: 0; }
-  .full{ grid-column: span 12; }
-  .half{ grid-column: span 6; }
-  .full .ph{ aspect-ratio: 16 / 9; }
-  .half .ph{ aspect-ratio: 1 / 1; }
-  figcaption{ display: grid; grid-template-columns: 3.2rem 1fr; gap: 4px 8px; margin-top: 16px; }
-  figcaption .n{ font-family: var(--mono); font-weight: 700; font-size: .8rem; color: var(--orange); padding-top: .35em; }
-  figcaption h3{ margin: 0; font-family: var(--mono); font-weight: 700; font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
-  figcaption p{ grid-column: 2; margin: 0; max-width: 52ch; color: var(--muted); font-size: .95rem; }
-
-  /* ===== Цифри ===== */
-  .stats{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line); padding-top: 24px; }
-  .stats b{ display: block; font-family: var(--mono); font-weight: 700; font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; }
-  .stats span{ display: block; margin-top: 10px; color: var(--muted); font-size: .95rem; }
-
-  /* ===== Наступний проєкт ===== */
-  .next{ display: block; position: relative; aspect-ratio: 2 / 1; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(180deg,#f5efec 0%,#dcc9c2 45%,#8c6d66 100%); }
-  .next img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-  .next:hover img{ transform: scale(1.05); }
-  .next__body{ position: absolute; left: clamp(20px, 3vw, 48px); right: clamp(20px, 3vw, 48px); bottom: clamp(20px, 3vw, 40px); display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-  .next__title{ margin: 0; font-family: var(--mono); font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.8rem); line-height: 1.1; text-shadow: 0 1px 12px rgba(0,0,0,.2); }
-  .next .btn__icon{ width: clamp(44px, 4.4vw, 64px); height: auto; flex: none; }
-  .next:hover .btn__icon{ transform: translateX(4px); }
-
-  /* ===== Співпраця ===== */
-  .cta h2{ max-width: 18ch; font-size: clamp(2rem, 5vw, 4.4rem); }
-  .contacts{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 6vw, 80px); padding-top: 24px; border-top: 1px solid var(--line); }
-  .contacts h4{ margin: 0 0 8px; font-family: var(--mono); font-weight: 700; font-size: .75rem; color: var(--muted); }
-  .contacts a{ display: block; text-decoration: none; }
-  .contacts a:hover{ color: var(--orange); }
   footer{ display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 48px var(--pad-x) 40px; font-size: .85rem; color: var(--muted); }
   footer a{ text-decoration: none; }
   footer a:hover{ color: var(--orange); }
@@ -150,11 +112,8 @@
     .bar{ top: 12px; left: 12px; right: 12px; }
     .bar-avatar{ width: 64px; height: 64px; }
     .bar-tag{ font-size: .68rem; }
-    .meta{ grid-template-columns: repeat(2, 1fr); }
-    .half{ grid-column: span 12; }
-    .stats{ grid-template-columns: 1fr; }
-    .contacts{ grid-template-columns: 1fr; }
-    .cover, .next{ aspect-ratio: 4 / 3; }
+    .meta > div{ grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+    .cover{ aspect-ratio: 4 / 3; }
   }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
@@ -180,93 +139,22 @@
 <main>
   <!-- Вступ -->
   <header class="intro">
+    <!-- ЗМІНЕНО: оранжевої плашки «Айдентика» більше немає -->
     <div class="intro__top">
-      <span class="pill">Айдентика</span>
       <span class="intro__count">01 / 05</span>
     </div>
-    <h1 class="intro__title">Галицька ресторація</h1>
+    <!-- ЗМІНЕНО: скриптовий напис «Галицька ресторація» замінено на новий заголовок -->
+    <h1 class="intro__title">Ладан Ladan — айдентика</h1>
     <dl class="meta">
       <div><dt>Клієнт</dt><dd>Галицька ресторація</dd></div>
       <div><dt>Рік</dt><dd>2026</dd></div>
       <div><dt>Роль</dt><dd>Створення айдентики</dd></div>
       <div><dt>Послуги</dt><dd>Логотип, фірмовий стиль, оформлення меню «Борщі &amp; Пляцки»</dd></div>
     </dl>
-    <div class="cover ph"><img src="images/case-1/cover.png" alt="Галицька ресторація — айдентика" onerror="this.style.display='none'"></div>
+    <div class="cover ph"><img src="images/case-1/cover.png" alt="Ладан Ladan — айдентика" onerror="this.style.display='none'"></div>
   </header>
 
-  <!-- Задача -->
-  <section class="sec">
-    <p class="tag">(Задача)</p>
-    <h2 class="big">Показати живу традицію сучасною мовою.</h2>
-    <p class="lead">Тут короткий опис задачі: хто клієнт, що йому було потрібно і які труднощі стояли перед проєктом. Два-три речення — достатньо.</p>
-  </section>
-
-  <!-- Нумеровані блоки -->
-  <section class="sec">
-    <div class="grid">
-      <figure class="full">
-        <div class="ph" style="background:linear-gradient(180deg,#f6f5f4,#d9d6d1)"><img src="images/case-1/logo.png" alt="Логотип" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span class="n">(01)</span><h3>Логотип</h3><p>Основна версія, версія з дескриптором і окремий знак.</p></figcaption>
-      </figure>
-      <figure class="half">
-        <div class="ph" style="background:linear-gradient(180deg,#f5efec,#dcc9c2)"><img src="images/case-1/colors.png" alt="Кольори" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span class="n">(02)</span><h3>Кольори</h3><p>Палітра, у якій теплі земляні відтінки поєднуються з яскравим акцентом.</p></figcaption>
-      </figure>
-      <figure class="half">
-        <div class="ph" style="background:linear-gradient(180deg,#eef0ef,#c5cdc8)"><img src="images/case-1/fonts.png" alt="Шрифти" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span class="n">(03)</span><h3>Шрифти</h3><p>Каліграфічний акцидентний і моноширинний для тексту.</p></figcaption>
-      </figure>
-      <figure class="full">
-        <div class="ph" style="background:linear-gradient(180deg,#f3f0ea,#d9cdb6)"><img src="images/case-1/patterns.png" alt="Патерни" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span class="n">(04)</span><h3>Патерни</h3><p>Візерунки, зібрані з елементів логотипа.</p></figcaption>
-      </figure>
-      <figure class="half">
-        <div class="ph" style="background:linear-gradient(180deg,#eeedf1,#c9c5d3)"><img src="images/case-1/menu.png" alt="Меню" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span class="n">(05)</span><h3>Меню «Борщі &amp; Пляцки»</h3><p>Оформлення меню з акцентом на страви.</p></figcaption>
-      </figure>
-      <figure class="half">
-        <div class="ph" style="background:linear-gradient(180deg,#f6f5f4,#c9b9a6)"><img src="images/case-1/signage.png" alt="Вивіска" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span class="n">(06)</span><h3>Вивіска</h3><p>Як система працює в просторі закладу.</p></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Рішення -->
-  <section class="sec">
-    <p class="tag">(Рішення)</p>
-    <h2 class="big">Коротко про те, як усе зібралося в одну систему.</h2>
-    <p class="lead">Тут підсумок: головна ідея, що з чим поєднується і де система вже працює. Решту покажуть цифри нижче.</p>
-    <div class="stats">
-      <div><b>3</b><span>Версії логотипа</span></div>
-      <div><b>6</b><span>Патернів</span></div>
-      <div><b>12</b><span>Сторінок меню</span></div>
-    </div>
-  </section>
-
-  <!-- Наступний проєкт -->
-  <section class="sec">
-    <p class="tag">(Наступний проєкт · 02 / 05)</p>
-    <a class="next" href="case-2.html">
-      <img src="images/case-2/cover.png" alt="" loading="lazy" onerror="this.style.display='none'">
-      <div class="next__body">
-        <h3 class="next__title">Назва проєкту 2</h3>
-        <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-    </a>
-  </section>
-
-  <!-- Співпраця -->
-  <section class="sec cta">
-    <p class="tag">(Співпраця)</p>
-    <h2 class="big">Маєте проєкт? Давайте створимо щось помітне разом</h2>
-    <a class="btn" href="mailto:your@email.com">Замовити проєкт
-      <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <div class="contacts">
-      <div><h4>Пошта</h4><a href="mailto:your@email.com">your@email.com</a></div>
-      <div><h4>Соцмережі</h4><a href="#">Instagram</a><a href="#">Telegram</a></div>
-    </div>
-  </section>
+  <!-- ЗМІНЕНО: усе, що було нижче (задача, блоки, рішення, наступний проєкт, співпраця), прибрано -->
 </main>
 
 <footer>
