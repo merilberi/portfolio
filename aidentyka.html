@@ -83,6 +83,8 @@
   .hero__media{ position: absolute; inset: 0; background: #d9d6d1; }
   .hero__layer{ position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
   .hero__layer img{ width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  /* НОВЕ: неактивні проєкти (2–5) — чорно-білі */
+  .hero__layer.is-off{ filter: grayscale(1); }
 
   .hero__stack{ position: relative; z-index: 1; display: grid; }
   .hero__item{
@@ -101,6 +103,8 @@
     font-size: clamp(.72rem, .9vw, .9rem);
     letter-spacing: .02em; text-transform: uppercase;
   }
+  /* НОВЕ: сіра плашка «Скоро» для неактивних */
+  .hero__badge.is-off{ background: rgba(22,24,26,.55); }
   .hero__title{
     margin: 0;
     font-family: var(--mono); font-weight: 700;
@@ -132,6 +136,17 @@
   .hero__cta-icon svg{ width: 55%; height: 55%; }
   .hero__cta:hover{ background: #D65500; }
   .hero__cta:hover .hero__cta-icon{ transform: translateX(3px); }
+  /* НОВЕ: неактивна кнопка — сіра, без посилання і без стрілки */
+  .hero__cta.is-off{
+    padding: 0 clamp(20px, 2vw, 30px);
+    background: rgba(255,255,255,.28);
+    border: 1px solid rgba(255,255,255,.7);
+    color: rgba(255,255,255,.9);
+    cursor: default;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .hero__cta.is-off:hover{ background: rgba(255,255,255,.28); }
 
   /* ===== Перемикач під банером ===== */
   .pager{
@@ -146,6 +161,8 @@
     background: rgba(22,24,26,.18);
   }
   .pager__dot:hover{ background: rgba(22,24,26,.4); }
+  /* НОВЕ: крапки неактивних проєктів трохи згаслі */
+  .pager__dot.is-off{ opacity: .45; }
   .pager__arrows{ display: flex; gap: 8px; justify-self: end; }
   .pager__btn{
     display: grid; place-items: center;
@@ -206,15 +223,18 @@
 </main>
 
 <script>
-  /* 5 проєктів. Заміни title / text / img / href на свої. bg — запасний фон, поки немає картинки */
+  /* 5 проєктів. Заміни title / text / img / href на свої. bg — запасний фон, поки немає картинки.
+     active: true  — проєкт готовий (кольоровий, є кнопка «Дивитися кейс»)
+     active: false — проєкту ще немає (чорно-білий, кнопка неактивна, плашка «Скоро»)
+     Коли зробите проєкт — просто змініть false на true. */
   (function(){
     "use strict";
     var projects = [
-      { title: "Назва проєкту", text: "Жива традиція: айдентика для «Галицької ресторації» та оформлення меню «Борщі & Пляцки»", img: "images/shapka_proektu_1.png", href: "case-1.html", bg: "linear-gradient(180deg,#f6f5f4 0%,#d9d6d1 45%,#8f8a84 100%)" },
-      { title: "Назва проєкту 2", text: "Короткий опис другого проєкту в один-два рядки.", img: "images/shapka_proektu_2.png", href: "case-2.html", bg: "linear-gradient(180deg,#f5efec 0%,#dcc9c2 45%,#8c6d66 100%)" },
-      { title: "Назва проєкту 3", text: "Короткий опис третього проєкту в один-два рядки.", img: "images/shapka_proektu_3.png", href: "case-3.html", bg: "linear-gradient(180deg,#eef0ef 0%,#c5cdc8 45%,#6f7b74 100%)" },
-      { title: "Назва проєкту 4", text: "Короткий опис четвертого проєкту в один-два рядки.", img: "images/shapka_proektu_4.png", href: "case-4.html", bg: "linear-gradient(180deg,#f3f0ea 0%,#d9cdb6 45%,#8a7a58 100%)" },
-      { title: "Назва проєкту 5", text: "Короткий опис п’ятого проєкту в один-два рядки.", img: "images/shapka_proektu_5.png", href: "case-5.html", bg: "linear-gradient(180deg,#eeedf1 0%,#c9c5d3 45%,#6e6881 100%)" }
+      { active: true,  title: "Назва проєкту", text: "Жива традиція: айдентика для «Галицької ресторації» та оформлення меню «Борщі & Пляцки»", img: "images/shapka_proektu_1.png", href: "case-1.html", bg: "linear-gradient(180deg,#f6f5f4 0%,#d9d6d1 45%,#8f8a84 100%)" },
+      { active: false, title: "Назва проєкту 2", text: "Короткий опис другого проєкту в один-два рядки.", img: "images/shapka_proektu_2.png", href: "case-2.html", bg: "linear-gradient(180deg,#f5efec 0%,#dcc9c2 45%,#8c6d66 100%)" },
+      { active: false, title: "Назва проєкту 3", text: "Короткий опис третього проєкту в один-два рядки.", img: "images/shapka_proektu_3.png", href: "case-3.html", bg: "linear-gradient(180deg,#eef0ef 0%,#c5cdc8 45%,#6f7b74 100%)" },
+      { active: false, title: "Назва проєкту 4", text: "Короткий опис четвертого проєкту в один-два рядки.", img: "images/shapka_proektu_4.png", href: "case-4.html", bg: "linear-gradient(180deg,#f3f0ea 0%,#d9cdb6 45%,#8a7a58 100%)" },
+      { active: false, title: "Назва проєкту 5", text: "Короткий опис п’ятого проєкту в один-два рядки.", img: "images/shapka_proektu_5.png", href: "case-5.html", bg: "linear-gradient(180deg,#eeedf1 0%,#c9c5d3 45%,#6e6881 100%)" }
     ];
     var N = projects.length;
     var SMOOTH = 0.11;     /* «масляність» скролу: менше = плавніше й повільніше наздоганяє */
@@ -233,9 +253,11 @@
     var CTA_SVG = '<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     projects.forEach(function(p, k){
+      var off = !p.active;
+
       /* картинка-шар */
       var L = document.createElement("div");
-      L.className = "hero__layer";
+      L.className = "hero__layer" + (off ? " is-off" : "");
       L.style.background = p.bg;
       var im = document.createElement("img");
       im.alt = ""; im.decoding = "async"; im.src = p.img;
@@ -248,19 +270,30 @@
       /* текст */
       var it = document.createElement("div");
       it.className = "hero__item";
-      var badge = document.createElement("span"); badge.className = "hero__badge"; badge.textContent = "Новий проєкт";
+      var badge = document.createElement("span");
+      badge.className = "hero__badge" + (off ? " is-off" : "");
+      badge.textContent = off ? "Скоро" : "Новий проєкт";
       var h = document.createElement(k === 0 ? "h1" : "h2"); h.className = "hero__title"; h.textContent = p.title;
       var t = document.createElement("p"); t.className = "hero__text"; t.textContent = p.text;
-      var a = document.createElement("a"); a.className = "hero__cta"; a.href = p.href;
-      a.innerHTML = 'Дивитися кейс<span class="hero__cta-icon" aria-hidden="true">' + CTA_SVG + '</span>';
+      var a;
+      if (off) {
+        /* неактивний проєкт: не посилання, а просто плашка */
+        a = document.createElement("span");
+        a.className = "hero__cta is-off";
+        a.setAttribute("aria-disabled", "true");
+        a.textContent = "Кейс незабаром";
+      } else {
+        a = document.createElement("a"); a.className = "hero__cta"; a.href = p.href;
+        a.innerHTML = 'Дивитися кейс<span class="hero__cta-icon" aria-hidden="true">' + CTA_SVG + '</span>';
+      }
       it.append(badge, h, t, a);
       stack.appendChild(it);
       items.push(it);
 
       /* крапка */
       var d = document.createElement("button");
-      d.type = "button"; d.className = "pager__dot";
-      d.setAttribute("aria-label", "Проєкт " + (k + 1));
+      d.type = "button"; d.className = "pager__dot" + (off ? " is-off" : "");
+      d.setAttribute("aria-label", "Проєкт " + (k + 1) + (off ? " (скоро)" : ""));
       d.addEventListener("click", function(){ goTo(k); });
       dotsBox.appendChild(d);
       dots.push(d);
