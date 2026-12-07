@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Послуги — design_meril_beri</title>
-<meta name="description" content="Послуги: SMM-дизайн, упаковка і мерч, дизайн бренду, 3D-моделювання, 2D-графіка, поліграфія. Як ми працюємо: 5 прозорих етапів.">
+<meta name="description" content="Послуги: SMM-дизайн, упаковка і мерч, дизайн бренду, 3D-моделювання, 2D-графіка, поліграфія. Як я працюю: 5 прозорих етапів.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,31 +97,51 @@
   .svc-lede{ max-width: 560px; font-size: 20px; font-weight: 300; line-height: 1.5; }
 
   .sr-only{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-  .cards{ margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+
+  /* ЗМІНЕНО: сітка карток розтягнута від краю до краю екрана
+     (виходить за межі .svc), проміжки між картками лишаються */
+  .cards{
+    margin-top: 48px;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    width: 100vw;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+  }
   .card{
-    display: flex; flex-direction: column; gap: 16px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
     min-height: 360px; padding: 32px;
+    text-align: left;                 /* ЗМІНЕНО: усе по лівому краю блоку */
     background: rgba(255,255,255,.62);
     transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
   }
   .card:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px rgba(60,30,40,.14); }
-  .num-img{ display: block; align-self: flex-start; height: 72px; width: auto; max-width: 100%; object-fit: contain; }
+  .num-img{ display: block; align-self: flex-start; height: 72px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
   .card h3{ font-size: 26px; }
-  .card p{ color: var(--accent-text); font-size: 16px; line-height: 1.5; }
   .card ul{ display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .card li::before{ content: "— "; color: var(--accent-text); }
   .price{
     margin-top: auto; padding-top: 16px;
+    align-self: stretch;
     border-top: 1px solid rgba(22,24,26,.2);
     font-family: var(--mono) !important; font-size: 15px;
   }
 
   #stages{ padding: 96px 0 24px; scroll-margin-top: 110px; }
-  .h2-mono{ font-family: var(--mono) !important; font-weight: 200; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: 0; margin-bottom: 12px; }
-  .h2-sub{ font-size: 20px; font-weight: 300; margin-bottom: 40px; }
+  /* ЗМІНЕНО: заголовок удвічі менший (було clamp(36px, 5vw, 72px)) */
+  .h2-mono{ font-family: var(--mono) !important; font-weight: 200; font-size: clamp(18px, 2.5vw, 36px); line-height: 1; letter-spacing: 0; margin-bottom: 40px; }
   .row{ display: flex; flex-wrap: wrap; gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--ink); }
-  .rl{ flex: 0 1 420px; display: flex; align-items: baseline; gap: 20px; }
-  .rl b{ font-family: var(--mono) !important; font-weight: 300; font-size: 40px; color: var(--accent-text); }
+  .rl{ flex: 0 1 420px; display: flex; align-items: center; gap: 20px; }
+  /* ЗМІНЕНО: замість цифр — маленькі PNG-іконки (images/01крок.png … 05крок.png).
+     Поки файлу немає — видно шахову заглушку. */
+  .step-ico{
+    flex: none;
+    width: 48px; height: 48px;
+    background:
+      conic-gradient(rgba(255,255,255,.95) 25%, rgba(239,239,239,.95) 0 50%, rgba(255,255,255,.95) 0 75%, rgba(239,239,239,.95) 0) 0 0 / 12px 12px;
+  }
+  .step-ico img{ display: block; width: 100%; height: 100%; object-fit: contain; }
   .rl span{ font-size: 24px; font-weight: 600; }
   .row p{ flex: 1 1 360px; font-size: 17px; line-height: 1.55; color: #33342E; }
 
@@ -199,24 +219,25 @@
 <main id="main" class="svc">
   <h1 class="sr-only">Послуги</h1>
 
+  <!-- ЗМІНЕНО: оранжевих підзаголовків (<p>) у картках більше немає -->
   <section class="cards" aria-label="Послуги">
-    <article class="card"><img class="num-img" src="телефон.png" alt="" loading="lazy"><h3>SMM-дизайн</h3><p>Візуал, за яким вас впізнають у стрічці.</p><ul><li>оформлення профілю</li><li>контент-план</li><li>обкладинки Reels</li><li>рекламні банери</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><img class="num-img" src="кінь.png" alt="" loading="lazy"><h3>Дизайн упаковки і мерчу</h3><p>Упаковка й речі, які хочеться взяти в руки.</p><ul><li>етикетки й коробки</li><li>стікери</li><li>мерч</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><img class="num-img" src="скриня.png" alt="" loading="lazy"><h3>Дизайн бренду</h3><p>Айдентика, що працює скрізь і довго.</p><ul><li>логотип</li><li>палітра й шрифти</li><li>брендбук</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><img class="num-img" src="кубики.png" alt="" loading="lazy"><h3>3D-моделювання</h3><p>Об'ємні моделі й візуалізації для проєктів.</p><ul><li>3D-моделі</li><li>візуалізації</li><li>анімація</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><img class="num-img" src="булка.png" alt="" loading="lazy"><h3>2D-графіка</h3><p>Ілюстрації з характером.</p><ul><li>ілюстрації</li><li>персонажі</li><li>гіфки</li></ul><div class="price">від [ЦІНА] ₴</div></article>
-    <article class="card"><img class="num-img" src="гранат.png" alt="" loading="lazy"><h3>Дизайн поліграфії</h3><p>Друковане, що виглядає так само добре, як на екрані.</p><ul><li>візитівки й флаєри</li><li>плакати</li><li>меню й буклети</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="телефон.png" alt="" loading="lazy"><h3>SMM-дизайн</h3><ul><li>оформлення профілю</li><li>контент-план</li><li>обкладинки Reels</li><li>рекламні банери</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="кінь.png" alt="" loading="lazy"><h3>Дизайн упаковки і мерчу</h3><ul><li>етикетки й коробки</li><li>стікери</li><li>мерч</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="скриня.png" alt="" loading="lazy"><h3>Дизайн бренду</h3><ul><li>логотип</li><li>палітра й шрифти</li><li>брендбук</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="кубики.png" alt="" loading="lazy"><h3>3D-моделювання</h3><ul><li>3D-моделі</li><li>візуалізації</li><li>анімація</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="булка.png" alt="" loading="lazy"><h3>2D-графіка</h3><ul><li>ілюстрації</li><li>персонажі</li><li>гіфки</li></ul><div class="price">від [ЦІНА] ₴</div></article>
+    <article class="card"><img class="num-img" src="гранат.png" alt="" loading="lazy"><h3>Дизайн поліграфії</h3><ul><li>візитівки й флаєри</li><li>плакати</li><li>меню й буклети</li></ul><div class="price">від [ЦІНА] ₴</div></article>
   </section>
 
   <section id="stages" aria-label="Етапи роботи">
-    <h2 class="h2-mono">Як ми працюємо</h2>
-    <p class="h2-sub">5 прозорих етапів</p>
+    <!-- ЗМІНЕНО: «Як я працюю», текст менший вдвічі, підпис «5 прозорих етапів» прибрано -->
+    <h2 class="h2-mono">Як я працюю</h2>
     <div>
-      <div class="row"><div class="rl"><b>01</b><span>знайомство та бриф</span></div><p>Обговорюємо вашу задачу, цілі бізнесу та референси. Я ставлю уточнювальні запитання, формую кошторис і фіксую терміни.</p></div>
-      <div class="row"><div class="rl"><b>02</b><span>передоплата та старт</span></div><p>Бронюємо місце в графіку після внесення 50% передоплати. Я занурююся в нішу, аналізую конкурентів і готую візуальний напрямок.</p></div>
-      <div class="row"><div class="rl"><b>03</b><span>перша презентація</span></div><p>Показую 2–3 продумані концепції на реальних прикладах (мокапах), щоб ви одразу бачили, як дизайн житиме в реальності, а не просто на білому фоні.</p></div>
-      <div class="row"><div class="rl"><b>04</b><span>доопрацювання та деталі</span></div><p>Вносимо правки в обраний варіант (у вартість закладено 2–3 ітерації безкоштовних правок), шліфуємо композицію, кольори й типографіку.</p></div>
-      <div class="row"><div class="rl"><b>05</b><span>фінальний розрахунок і файли</span></div><p>Після оплати другої частини (50%) ви отримуєте впорядковану папку з усіма вихідними файлами, шрифтами та інструкцією з використання.</p></div>
+      <div class="row"><div class="rl"><span class="step-ico"><img src="images/01крок.png" alt="" onerror="this.style.display='none'"></span><span>знайомство та бриф</span></div><p>Обговорюємо вашу задачу, цілі бізнесу та референси. Я ставлю уточнювальні запитання, формую кошторис і фіксую терміни.</p></div>
+      <div class="row"><div class="rl"><span class="step-ico"><img src="images/02крок.png" alt="" onerror="this.style.display='none'"></span><span>передоплата та старт</span></div><p>Бронюємо місце в графіку після внесення 50% передоплати. Я занурююся в нішу, аналізую конкурентів і готую візуальний напрямок.</p></div>
+      <div class="row"><div class="rl"><span class="step-ico"><img src="images/03крок.png" alt="" onerror="this.style.display='none'"></span><span>перша презентація</span></div><p>Показую 2–3 продумані концепції на реальних прикладах (мокапах), щоб ви одразу бачили, як дизайн житиме в реальності, а не просто на білому фоні.</p></div>
+      <div class="row"><div class="rl"><span class="step-ico"><img src="images/04крок.png" alt="" onerror="this.style.display='none'"></span><span>доопрацювання та деталі</span></div><p>Вносимо правки в обраний варіант (у вартість закладено 2–3 ітерації безкоштовних правок), шліфуємо композицію, кольори й типографіку.</p></div>
+      <div class="row"><div class="rl"><span class="step-ico"><img src="images/05крок.png" alt="" onerror="this.style.display='none'"></span><span>фінальний розрахунок і файли</span></div><p>Після оплати другої частини (50%) ви отримуєте впорядковану папку з усіма вихідними файлами, шрифтами та інструкцією з використання.</p></div>
     </div>
   </section>
 
