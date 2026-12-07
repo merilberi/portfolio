@@ -505,35 +505,33 @@
    НОВЕ: «Проєкти» — 4 колонки різної висоти, як у макеті
    Картинки лежать у папці «проєкти»: work_1 … work_18
    ===================================================== */
-@font-face{
-  font-family: "AnastasiaScript";
-  src: url("fonts/AnastasiaScript.woff2") format("woff2"),
-       url("fonts/AnastasiaScript.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
 #projects{
-  padding: 40px clamp(16px, 4vw, 60px) 60px;
+  padding: 40px 0 60px;                  /* ЗМІНЕНО: без бокових відступів, сітка впритул до країв екрана */
   scroll-margin-top: 110px;              /* щоб при переході з меню заголовок не ховався під шапкою */
 }
-.projects-title{
-  margin: 0 0 clamp(24px, 4vw, 60px);
-  text-align: center;
-  font-family: "AnastasiaScript", cursive !important;
-  font-weight: 400;
-  font-size: clamp(5rem, 16vw, 18rem);   /* розмір слова «Проєкти» */
-  line-height: 1;
-  letter-spacing: 0;
-  color: #fff;                            /* білий, як «Проєкти» на сторінці айдентики */
-  text-shadow: 0 2px 14px rgba(0,0,0,.12);
+/* ЗМІНЕНО: слова «Проєкти» більше немає — на його місці порожня рамка-банер.
+   Коли завантажите PNG у папку images — він автоматично замінить заглушку. */
+.projects-banner{
+  margin: 0 0 clamp(10px, 1.6vw, 24px);  /* відступ до карток = проміжок між картками */
+  width: 100%;
+  aspect-ratio: 1865 / 420;              /* пропорції банера; змініть під свій PNG */
+  overflow: hidden;
+  background:
+    conic-gradient(rgba(255,255,255,.95) 25%, rgba(239,239,239,.95) 0 50%, rgba(255,255,255,.95) 0 75%, rgba(239,239,239,.95) 0) 0 0 / clamp(18px, 2.3vw, 44px) clamp(18px, 2.3vw, 44px);
+}
+.projects-banner img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .proj-grid{
   --gap: clamp(10px, 1.6vw, 24px);       /* відстань між картками */
   display: grid;
   grid-template-columns: 141fr 120fr 145fr 128fr;  /* ширини колонок з макета */
   gap: var(--gap);
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: none;                       /* ЗМІНЕНО: було 1400px */
+  margin: 0;                             /* ЗМІНЕНО: було 0 auto */
   align-items: start;
 }
 .proj-col{
@@ -570,7 +568,7 @@
 
 /* телефон: 2 колонки, картки щільно одна під одною */
 @media (max-width: 760px){
-  #projects{ padding: 30px 20px 40px; }
+  #projects{ padding: 30px 0 40px; }      /* ЗМІНЕНО: без бокових відступів */
   .proj-grid{ display: block; columns: 2; column-gap: var(--gap); }
   .proj-col{ display: contents; }
   .proj{ break-inside: avoid; margin-bottom: var(--gap); }
@@ -666,8 +664,8 @@ html.lb-open{ overflow: hidden !important; }
   display: grid;
   grid-template-columns: 26.7% minmax(0, 1fr) 30%;
   grid-template-areas:
-    ".     title tools"
-    "photo text  tools";
+    "text  .     tools"
+    "photo .     tools";   /* ЗМІНЕНО: текст тепер над фото, в лівому краї */
   align-items: start;
 }
 .about-photo{
@@ -677,7 +675,7 @@ html.lb-open{ overflow: hidden !important; }
   grid-area: photo;
   display: flex;
   align-items: flex-end; /* Допомагає притиснути до низу */
-  margin-top: 100px;     /* Тепер margin-top буде нормально працювати і штовхати блок вниз */
+  margin-top: 0;         /* ЗМІНЕНО: було 100px, текст стоїть прямо над фото */
   width: 100%;
   aspect-ratio: 408 / 560;
   overflow: hidden;
@@ -700,10 +698,9 @@ html.lb-open{ overflow: hidden !important; }
 }
 .about-text{
   grid-area: text;
-  padding-left: 7.8vw;
-  width: 32.5vw;
+  padding: 0 0 20px 0;   /* ЗМІНЕНО: без лівого відступу, по лівому краю фото */
+  width: auto;
   max-width: 100%;
-  padding-bottom: 60px;
   font-size: clamp(14px, 1vw, 20px); /* було 2vw: зменшено вдвічі */
   font-weight: 300;
   line-height: 1.4;
@@ -712,9 +709,9 @@ html.lb-open{ overflow: hidden !important; }
 
 .about-tools{
   grid-area: tools;
-  align-self: start;
-  padding: 0 0 60px 0;
-  margin-top: 1.4vw;
+  align-self: end;          /* ЗМІНЕНО: було start — колонка притиснута донизу */
+  padding: 0 0 20px 0;      /* ЗМІНЕНО: було 0 0 60px */
+  margin-top: 0;            /* ЗМІНЕНО: було 1.4vw */
 }
 .tools-label{
   margin: 0 0 1.6vw;
@@ -945,11 +942,12 @@ html.fn-closed footer{ padding-bottom: 28px; }
 
 <main id="main">
 
-  <!-- HERO — без змін -->
+  <!-- HERO -->
   <section id="hero" class="hero">
     <div class="hero-title-row">
       <img src="animation.gif" alt="Анімація" class="mini-gif">
-      <h1>напишіть мені <span>щоб обговорити проєкт</span> або отримати бриф</h1>
+      <!-- ЗМІНЕНО: текст прихований візуально, але лишається для доступності й пошуку -->
+      <h1 class="visually-hidden">напишіть мені щоб обговорити проєкт або отримати бриф</h1>
     </div>
 
     <div class="tools">
@@ -997,7 +995,9 @@ html.fn-closed footer{ padding-bottom: 28px; }
 
   <!-- НОВЕ: проєкти (картинки в папці «проєкти», назви work_1 … work_18) -->
   <section id="projects" aria-label="Проєкти">
-    <h2 class="projects-title">Проєкти</h2>
+    <!-- ЗМІНЕНО: слово «Проєкти» прибрано; порожня рамка-банер, потім підставиться images/пнг для тексу.png -->
+    <h2 class="visually-hidden">Проєкти</h2>
+    <div class="projects-banner"><img src="images/пнг для тексу.png" alt="" onerror="this.style.display='none'"></div>
     <div class="proj-grid">
       <div class="proj-col">
         <div class="proj w1"><img data-src="проєкти/work_1" alt="Проєкт 1"></div>
